@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linux-task-manager"
+version = "1.0.0"
+description = "A Windows 11-style Task Manager for Linux built with PySide6 and psutil"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+keywords = ["linux", "task-manager", "system-monitor", "pyside6", "qt6", "psutil"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Monitoring",
+    "Topic :: System :: Systems Administration",
+]
+dependencies = [
+    "PySide6>=6.5",
+    "psutil>=5.9",
+]
+
+[project.scripts]
+task-manager = "task_manager:main"
+
+[tool.setuptools]
+py-modules = ["task_manager"]
+packages = ["tm", "tm.themes"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+"tm.themes" = ["assets/**/*", "THEMES.md"]
